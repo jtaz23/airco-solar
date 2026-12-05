@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Airco Solar | Solar Panels, Tesla Powerwall & Solar AC | $25 Gift Card for a Quote</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b4c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffc21a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d2b4c">
+<meta name="twitter:card" content="summary_large_image">
+
 <meta name="description" content="American-made Qcells and REC solar panels, Tesla Powerwall 3 batteries and 2-ton solar AC mini-splits. Installed with Axia and Powur in AZ, UT, CA, TX, NV, CO, FL and more. Homeowners get a $25 gift card for a free quote. Call (833) 342-3750.">
 <link rel="canonical" href="https://airco.solar/">
 <meta property="og:title" content="Airco Solar: solar, batteries and solar AC">
@@ -272,6 +276,36 @@ const faqs=[
 document.getElementById('faqList').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}))});document.head.appendChild(ld);
 }
+</script>
+
+<!-- chat helper -->
+<style>
+#cb-btn{position:fixed;right:18px;bottom:18px;z-index:60;background:#ffc21a;color:#0d2b4c;border:0;border-radius:999px;padding:14px 18px;font:700 15px Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+#cb-box{position:fixed;right:18px;bottom:78px;z-index:60;width:min(360px,calc(100vw - 36px));max-height:70vh;display:none;flex-direction:column;background:#fff;color:#0d2b4c;border:1px solid #d9e1ea;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;font:15px/1.45 Inter,system-ui,sans-serif}
+#cb-box.open{display:flex}
+#cb-box header{background:#0d2b4c;color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#cb-box header button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#cb-log{padding:12px;overflow:auto;flex:1}
+.cb-m{background:#f3f6fa;border-radius:12px;padding:9px 11px;margin:0 0 8px}
+.cb-u{background:#0d2b4c;color:#fff;margin-left:30px}
+.cb-m a{color:#0a7a4b;font-weight:600}
+#cb-q{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid #d9e1ea}
+#cb-q button{border:1px solid #0d2b4c;background:#fff;color:#0d2b4c;border-radius:999px;padding:6px 10px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+</style>
+<button id="cb-btn" aria-expanded="false" aria-controls="cb-box">💬 Questions?</button>
+<div id="cb-box" role="dialog" aria-label="Quick answers">
+ <header>Airco Solar help<button aria-label="Close" id="cb-x">×</button></header>
+ <div id="cb-log" aria-live="polite"><p class="cb-m">Hi! Pick a question below and I'll answer right away.</p></div>
+ <div id="cb-q"></div>
+</div>
+<script>
+(()=>{const qa=[["Get my $25 gift card","Homeowners who complete a free solar quote get a $25 gift card. Fill out the quote form below.","#quote"],["Which panels do you use?","American-made Qcells and REC panels, installed with our partner Axia, plus Tesla Powerwall 3 batteries."],["What does a solar AC do?","A 2-ton hybrid mini-split with 2 heads that runs on solar by day and grid or battery at night."],["Which states?","We serve homeowners in many states. See the list on this page, or ask in your quote.","#states"],["What is an AI node?","A small computer installed with your solar that earns income by renting out computing power. Results vary."],["Talk to a person","Call or text (833) 342-3750.","tel:+18333423750"]];
+const b=document.getElementById('cb-btn'),x=document.getElementById('cb-box'),log=document.getElementById('cb-log'),q=document.getElementById('cb-q');
+const tog=o=>{x.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.onclick=()=>tog(!x.classList.contains('open'));document.getElementById('cb-x').onclick=()=>tog(false);
+const add=(t,c)=>{const p=document.createElement('p');p.className='cb-m '+(c||'');p.innerHTML=t;log.appendChild(p);log.scrollTop=log.scrollHeight};
+qa.forEach(([k,a,href])=>{const btn=document.createElement('button');btn.textContent=k;btn.onclick=()=>{add(k,'cb-u');add(a+(href?' <a href="'+href+'">'+(href.startsWith('tel')?'Call now':'Go there')+' →</a>':''))};q.appendChild(btn)});
+})();
 </script>
 </body>
 </html>
