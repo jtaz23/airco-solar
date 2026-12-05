@@ -50,8 +50,8 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:800}h3{font-size:21px}
 </style>
 <div class="promo">Homeowners: get a <b>$25 gift card</b> for a free solar quote. <a href="#quote">Claim yours</a> · AI nodes paid the average home <b>$777</b> in November 2026.*</div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#top">Airco <b>Solar</b></a>
-  <nav><a href="#products">Products</a><a href="#solar-ac">Solar AC</a><a href="#ai-node">AI node</a><a href="#states">States</a><a href="#faq">FAQ</a><a href="#quote">Free quote</a></nav>
+  <a class="logo" href="#top"><img src="logo.svg" alt="Airco Solar" width="420" height="127" style="display:block;height:46px;width:auto;background:#fff;border-radius:8px;padding:4px 10px"></a>
+  <nav><a href="#products">Products</a><a href="#reviews">Reviews</a><a href="#solar-ac">Solar AC</a><a href="#ai-node">AI node</a><a href="#states">States</a><a href="#faq">FAQ</a><a href="#quote">Free quote</a></nav>
   <a class="call" href="tel:+18333423750">(833) 342-3750</a>
 </div></header>
 
@@ -73,28 +73,7 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:800}h3{font-size:21px}
     <div class="ctas"><a class="btn" href="#quote">Get my free quote + $25 gift card</a><a class="btn ghost" href="#products">See the equipment</a></div>
     <ul class="badges"><li>Assembled-in-USA Qcells panels</li><li>Tesla Powerwall 3</li><li>2-ton solar AC, 2 heads</li><li>Lic. #103332195501</li></ul>
   </div>
-  <svg class="scene" viewBox="0 0 640 430" role="img" aria-label="Home with rooftop solar panels, a wall-mounted battery and a mini-split air conditioner">
-    <defs>
-      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc6e8"/><stop offset="1" stop-color="#e6f5fb"/></linearGradient>
-      <linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3f73"/><stop offset="1" stop-color="#0a1f3d"/></linearGradient>
-      <pattern id="cl" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="url(#pv)"/><path d="M0 0H20M0 0V14" stroke="#6fa3d9" stroke-width="1"/></pattern>
-    </defs>
-    <rect width="640" height="430" fill="url(#sk)"/>
-    <circle cx="540" cy="80" r="44" fill="#ffd166"/><circle cx="540" cy="80" r="64" fill="#ffd166" opacity=".25"/>
-    <path d="M0 320 C150 300 330 312 640 296 V430 H0Z" fill="#e3c08f"/>
-    <path d="M0 350 C200 336 420 346 640 334 V430 H0Z" fill="#d2a96f"/>
-    <rect x="120" y="200" width="340" height="140" fill="#f6efe4"/>
-    <path d="M100 206 L290 112 L480 206Z" fill="#8a4b32"/>
-    <path d="M160 188 L290 124 L420 188Z" fill="url(#cl)" stroke="#0a1f3d" stroke-width="2"/>
-    <rect x="160" y="236" width="64" height="50" fill="#bfe3f2" stroke="#8a4b32" stroke-width="4"/>
-    <rect x="252" y="252" width="56" height="88" fill="#6b3b26"/>
-    <rect x="336" y="236" width="64" height="50" fill="#bfe3f2" stroke="#8a4b32" stroke-width="4"/>
-    <rect x="410" y="232" width="34" height="58" rx="6" fill="#fafafa" stroke="#9aa5a7" stroke-width="2"/><rect x="418" y="244" width="18" height="4" rx="2" fill="#2fbf71"/>
-    <rect x="486" y="282" width="84" height="56" rx="6" fill="#eef1f2" stroke="#9aa5a7" stroke-width="2"/><circle cx="514" cy="310" r="20" fill="none" stroke="#9aa5a7" stroke-width="3"/><path d="M500 310h28M514 296v28" stroke="#9aa5a7" stroke-width="2"/>
-    <path d="M444 262 C470 262 470 300 486 300" stroke="#9aa5a7" stroke-width="3" fill="none"/>
-    <text x="427" y="225" font-size="12" text-anchor="middle" fill="#10292c" font-family="Inter,sans-serif">Battery</text>
-    <text x="528" y="356" font-size="12" text-anchor="middle" fill="#10292c" font-family="Inter,sans-serif">Solar AC</text>
-  </svg>
+  <img class="scene" src="hero.svg" alt="Rooftop solar panels installed on apartment buildings by Airco Solar" width="1000" height="562">
 </div></section>
 
 <style>
@@ -174,6 +153,27 @@ table.spec td{padding:7px 0;border-top:1px solid var(--line)}table.spec th{borde
 </div></section>
 
 <style>
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.rv{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;margin:0}
+.rv .stars{color:var(--sun);letter-spacing:2px;font-size:18px}
+.rv blockquote{margin:8px 0 10px;font-size:15.5px}
+.rv figcaption{font-weight:600}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:22px}
+.gal img{flex:none;height:230px;width:auto;border-radius:12px;scroll-snap-align:start}
+</style>
+<section class="band" id="reviews"><div class="wrap">
+  <h2>What our customers say</h2>
+  <p class="mut">Reviews from homeowners whose systems John Himstreet and his crew sold and installed (several of these projects were installed under the SunPro Solar name).</p>
+  <div class="rev" id="revGrid"></div>
+  <div class="gal" aria-label="Project photos">
+    <img src="g1.svg" alt="Airco Solar project photo" width="800" height="600" loading="lazy">
+    <img src="g2.svg" alt="Home solar installation" width="307" height="349" loading="lazy">
+    <img src="g3.svg" alt="Commercial and residential solar power and HVAC" width="305" height="347" loading="lazy">
+    <img src="g4.svg" alt="HVAC technician installing a high-efficiency air conditioner" width="307" height="349" loading="lazy">
+  </div>
+</div></section>
+
+<style>
 .faq details{border-top:1px solid var(--line);padding:6px 0}.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 </style>
 <section class="band faq" id="faq"><div class="wrap">
@@ -221,7 +221,7 @@ footer{background:var(--teal);color:#d9eeef}footer a{color:var(--sun)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between}
 </style>
 <footer class="band"><div class="wrap">
-  <div><span class="logo">Airco <b>Solar</b></span><p class="small">2302 W Pegasus Ave, Mapleton, UT 84664<br>License #103332195501 · E200 General Electrical · S350 HVAC</p></div>
+  <div><img src="logo.svg" alt="Airco Solar" width="420" height="127" style="height:52px;width:auto;background:#fff;border-radius:8px;padding:4px 10px"><p class="small">2302 W Pegasus Ave, Mapleton, UT 84664<br>License #103332195501 · E200 General Electrical · S350 HVAC</p></div>
   <div class="small"><p>Call <a href="tel:+18333423750">(833) 342-3750</a><br>Email <a href="mailto:info@airco.solar">info@airco.solar</a><br>Sister site: <a href="https://lowerbillsai.com">Lower Bills AI</a></p><p>© 2026 Airco Solar</p></div>
 </div></footer>
 
@@ -251,6 +251,16 @@ const states=[
  ['Puerto Rico','Battery backup for grid outages, powered by the sun.']];
 document.getElementById('stateGrid').innerHTML=states.map(s=>`<article class="st" id="${s[0].toLowerCase().replace(/ /g,'-')}"><h3>Solar in ${s[0]}</h3><p>${s[1]}</p></article>`).join('');
 document.getElementById('stateSel').innerHTML='<option value="">Choose…</option>'+states.map(s=>`<option>${s[0]}</option>`).join('')+'<option>Other</option>';
+
+const revs=[
+ ['Sandra Throgmorton','We have not paid anything on our APS electric bill in 13 months, since installation, except their monthly connection fee, everyone pays. We also have built up 2500 kwh. John Himstreet has been great to us as well as Alan Garcia. They both helped to get us hooked up to Solar Edge & getting critter guard installed on our solar panels. They replaced 4 roof tiles they broke on installation.'],
+ ['Dave','John and Allen did a great job on installing my 12.5 KW solar system. They took care of everything. I couldn’t have asked for a better job. Would highly recommend Sun Pro!!!'],
+ ['Tom Harmon','SunPro Solar, this company came in below the 5 other companies in the bidding process. Same top quality panels and inverters as the others were quoting but at commercial wholesale prices. Proof is in the numbers....neighbor had gone with the other guys...17 panels, one inverter...paid 18k. SunPro Solar installed in two days 43 panels two inverters with double the standard warranty..I paid 28k...10k more for 2.5 times the power...you make the call. Great company.'],
+ ['Judy Husted','We purchased our solar system from John Himstreet with SunPro Solar in 8/17. The system was installed and subsequently hooked up in 2/18. John was very professional and kept us informed through each step of the process. SunPro Solar\'s part was on time and any delays were due to APS electric. I highly recommend this company.'],
+ ['Jessica Marbell','From consult to install to turn on SunPro provided us with an exceptional service. Communicative, knowledgeable, and affordable. We love that our system is covered with an amazing warranty and will be worth more than others when it’s time to sell. So happy with electricity bills being cut down to next to nothing and reducing our carbon footprint in the process.'],
+ ['Sabine Stout','SunPro was amazing to work with from the sales team to the installation crew. Everyone was helpful and professional. All our questions were answered timely. We have had our panels for about 7 months now and couldn\'t be happier with having chosen Sunpro. We highly recommend them for any Solar needs you may have.'],
+ ['Rosario Duran','I bought my solar system from John from SunPro Solar last December. It wasn\'t installed until February of this year but it was understandable because of the holiday season. John was good about keeping me informed on how the application for permits and if any delays came up. I believe that the solar system I got installed is working well even though my roof did not offer as much space as they probably could have used. All in all I feel very satisfied with SunPro Solar.']];
+document.getElementById('revGrid').innerHTML=revs.map(r=>`<figure class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${r[1]}</blockquote><figcaption>— ${r[0]}</figcaption></figure>`).join('');
 
 const faqs=[
  ['How do I get the $25 gift card?','Own your home, request a quote with the form on this page, and complete your quote consultation. We send one gift card per household.'],
