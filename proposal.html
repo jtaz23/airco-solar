@@ -11,9 +11,13 @@
 <meta property="og:url" content="https://airco.solar/proposal.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b4c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffc21a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Airco Solar Bill-to-Proposal","url":"https://airco.solar/proposal.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Airco Solar","url":"https://airco.solar/","telephone":"+1-833-342-3750"}}</script>
 <style>
+:focus-visible{outline:3px solid #0b5d63;outline-offset:2px;box-shadow:0 0 0 6px #ffd9b8}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.row:has(~ .vh:focus-visible) .btn{outline:3px solid #0b5d63;outline-offset:2px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
 :root{--ink:#10292c;--soft:#f1f6f6;--line:#d6e2e3;--mut:#4d6467;--teal:#0b5d63;--sun:#ff8a1f;--good:#1f7a3d}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
@@ -70,8 +74,8 @@ td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
     <label class="btn" style="margin:0" for="cam">📷 Take a photo</label>
     <label class="btn sec" style="margin:0" for="file">Upload bill</label>
   </div>
-  <input id="cam" type="file" accept="image/*" capture="environment" hidden>
-  <input id="file" type="file" accept="image/*" hidden>
+  <input id="cam" class="vh" type="file" accept="image/*" capture="environment">
+  <input id="file" class="vh" type="file" accept="image/*">
   <img id="preview" alt="Your bill">
   <div id="ocrStatus">Your photo is read on your phone. It isn't uploaded unless you send it to us.</div>
 
@@ -131,11 +135,12 @@ td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
     </div>
 
     <form class="noprint" id="lead" action="https://formsubmit.co/f6405ade1aa20ae1fb3203380dfea0b8" method="POST" enctype="multipart/form-data" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
-      <h3>Lock in this proposal and claim your $25 gift card</h3>
+      <h3>Get this proposal checked by our team (homeowners get a $25 gift card)</h3>
       <input type="hidden" name="_subject" value="New solar proposal lead (airco.solar)">
       <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="landing_page"><input type="hidden" name="referrer"><input type="hidden" name="cta">
       <input type="hidden" name="_next" value="https://airco.solar/proposal.html#thanks">
-      <input type="text" name="_honey" style="display:none">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <input type="hidden" name="proposal" id="propField">
       <div class="two">
         <div><label for="nm">Name</label><input id="nm" name="name" required autocomplete="name"></div>
@@ -146,7 +151,8 @@ td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
       <label style="font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" name="homeowner" value="yes" required style="width:auto;min-height:0"> I own this home</label>
       <label style="font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="attach" checked style="width:auto;min-height:0"> Send my bill photo too</label>
       <input type="file" name="attachment" id="attachFile" hidden>
-      <p><button class="btn" type="submit" style="width:100%">Send my proposal</button></p>
+      <p><button class="btn" type="submit" style="width:100%">Email me my checked proposal</button></p>
+      <p class="small" style="text-align:center;margin:0">Free. We email you within one business day. A call only if you want one.</p>
     </form>
     <p id="thanks" class="noprint" style="display:none;font-weight:600;color:var(--good)">Thanks! We got your proposal and will email you within one business day.</p>
   </div>
@@ -242,5 +248,11 @@ $("lead").addEventListener("submit",()=>{
 });
 if(location.hash==="#thanks"){$("thanks").style.display="block";$("empty").innerHTML="<h3>Thanks! Your proposal was sent.</h3>We'll email you within one business day. Questions? Call (833) 342-3750."}
 </script>
+<script>/* lead-source tracking: saves utm_* from the ad link and fills hidden form fields */
+(()=>{try{const q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content'];let s=null;try{s=JSON.parse(localStorage.getItem('lead_src')||'null')}catch(e){}
+if(k.some(x=>q.get(x))||!s){s={landing_page:location.pathname,referrer:document.referrer};k.forEach(x=>s[x]=q.get(x)||'');try{localStorage.setItem('lead_src',JSON.stringify(s))}catch(e){}}
+document.querySelectorAll('form[action*="formsubmit"]').forEach(f=>Object.entries(s).forEach(([n,v])=>{const i=f.querySelector('[name="'+n+'"]');if(i)i.value=v||''}));
+document.querySelectorAll('a[data-cta]').forEach(a=>a.addEventListener('click',()=>document.querySelectorAll('input[name="cta"]').forEach(i=>i.value=a.dataset.cta)));
+if(q.get('sent')==='1'){const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99;background:#0a7a4b;color:#fff;padding:14px 20px;border-radius:12px;font:600 16px Inter,system-ui,sans-serif;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)';d.textContent='Thanks! Your proposal was sent.';document.body.appendChild(d);setTimeout(()=>d.remove(),9000)}}catch(e){}})();</script>
 </body>
 </html>
