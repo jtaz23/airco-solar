@@ -148,6 +148,7 @@ td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
       <input type="hidden" name="proposal" id="propField">
       <div class="two">
         <div><label for="nm">Name</label><input id="nm" name="name" required autocomplete="name"></div>
+        <label style="grid-column:1/-1;font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="consent" style="width:auto;min-height:0;flex:none;margin-top:4px" value="By checking this box, I agree that Airco Solar and Lower Bills AI may call or text me at the number I provide next, including with automated technology, about my inquiry and related offers. Consent is not required to buy."> <span>By checking this box, I agree that Airco Solar and Lower Bills AI may call or text me at the number I provide next, including with automated technology, about my inquiry and related offers. Consent is not required to buy.</span></label>
         <div><label for="ph">Phone</label><input id="ph" name="phone" type="tel" required autocomplete="tel"></div>
         <div><label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email"></div>
         <div><label for="ad">Home address</label><input id="ad" name="address" required autocomplete="street-address"></div>
@@ -156,7 +157,7 @@ td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
       <label style="font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="attach" checked style="width:auto;min-height:0"> Send my bill photo too</label>
       <input type="file" name="attachment" id="attachFile" hidden>
       <p><button class="btn" type="submit" style="width:100%">Email me my checked proposal</button></p>
-      <p class="small" style="text-align:center;margin:0">Free. We email you within one business day. A call only if you want one.</p>
+      <p class="small" style="text-align:center;margin:0">Free. We email you within one business day. A call only if you want one. <a href="https://lowerbillsai.com/privacy.html">Privacy policy</a></p>
     </form>
     <p id="thanks" class="noprint" style="display:none;font-weight:600;color:var(--good)">Thanks! We got your proposal and will email you within one business day.</p>
   </div>
