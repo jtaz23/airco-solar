@@ -315,6 +315,7 @@ form.card{border:1px solid var(--line);border-radius:16px;padding:22px;backgroun
       <label>Electric bill photo (optional)<input name="attachment" type="file" accept="image/*,application/pdf"></label>
     </div>
     <label class="chk"><input type="checkbox" name="homeowner" value="yes"> I own this home (required for the $25 gift card)</label>
+    <label class="chk small"><input type="checkbox" name="consent" value="yes"> <span id="consentText">Optional: I agree that Airco Solar and Lower Bills AI may contact me at the number and email above about this quote and other ways to lower my bills, including by calls and texts that may use automated technology. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="https://lowerbillsai.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label>
     <button class="btn" type="submit" style="width:100%">Get my free quote + $25 gift card</button>
     <p class="small mut" style="margin:10px 0 0;text-align:center">Free. No pressure, and a call only if you want one. <a href="https://lowerbillsai.com/privacy.html" style="color:var(--teal)">Privacy policy</a></p>
   </form>
@@ -415,5 +416,28 @@ if(k.some(x=>q.get(x))||!s){s={landing_page:location.pathname,referrer:document.
 document.querySelectorAll('form[action*="formsubmit"]').forEach(f=>Object.entries(s).forEach(([n,v])=>{const i=f.querySelector('[name="'+n+'"]');if(i)i.value=v||''}));
 document.querySelectorAll('a[data-cta]').forEach(a=>a.addEventListener('click',()=>document.querySelectorAll('input[name="cta"]').forEach(i=>i.value=a.dataset.cta)));
 if(q.get('sent')==='1'){const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99;background:#0a7a4b;color:#fff;padding:14px 20px;border-radius:12px;font:600 16px Inter,system-ui,sans-serif;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)';d.textContent="Thanks! Your quote request is in. We'll email you within one business day. Questions? Call (833) 342-3750.";document.body.appendChild(d);setTimeout(()=>d.remove(),9000)}}catch(e){}})();</script>
+
+<script>
+// Copy each quote request into the Lower Bills AI office (crm-intake). FormSubmit still sends the email and bill photo;
+// this copy never blocks or changes that. Consent is only "true" when the optional box is checked.
+(function(){
+  var URL_INTAKE="https://ttznhbvhftkcbwoegqch.supabase.co/functions/v1/crm-intake";
+  document.querySelectorAll('form.card[action*="formsubmit"]').forEach(function(f){
+    f.addEventListener("submit",function(){
+      try{
+        var v=function(n){var i=f.querySelector('[name="'+n+'"]');return i?String(i.value||"").trim():""};
+        var c=f.querySelector('[name="consent"]'),h=f.querySelector('[name="homeowner"]');
+        var consent=!!(c&&c.checked);
+        var body={name:v("name"),email:v("email"),phone:v("phone"),zip:v("zip"),source:"aircosolar",tags:["aircosolar"],
+          consent:consent,consent_text:consent?(document.getElementById("consentText")||{}).textContent||"":"",
+          homeowner:!!(h&&h.checked),page_url:location.origin+location.pathname,created_at:new Date().toISOString(),_honey:v("_honey")};
+        if(body._honey)return;
+        fetch(URL_INTAKE,{method:"POST",credentials:"omit",redirect:"error",keepalive:true,
+          headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).catch(function(){});
+      }catch(e){}
+    });
+  });
+})();
+</script>
 </body>
 </html>
